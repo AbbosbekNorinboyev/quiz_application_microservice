@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: API-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: quiz-service
+          uri: lb://quiz-service
+          predicates:
+            - Path=/api/quiz/**
+
+        - id: question-service
+          uri: lb://question-service
+          predicates:
+            - Path=/api/questions/**
+
+server:
+  port: 5555
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
